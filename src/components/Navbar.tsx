@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
+import { LayoutGroup, motion } from 'framer-motion';
 import {
   Award,
   Briefcase,
@@ -7,9 +7,7 @@ import {
   FileText,
   Home,
   Mail,
-  Menu,
   User,
-  X,
 } from 'lucide-react';
 import { NAV_ITEMS, PROFILE } from '../data/portfolioData';
 
@@ -17,21 +15,44 @@ interface NavbarProps {
   activeSection: string;
 }
 
-const NAV_ICONS: Record<string, typeof Home> = {
+const DESKTOP_ICONS: Record<string, typeof Home> = {
   home: Home,
   about: User,
   skills: Code2,
-  certifications: Award,
   projects: Briefcase,
+  certifications: Award,
   resume: FileText,
   contact: Mail,
 };
 
+const MOBILE_TOP_NAV_ITEMS = [
+  { id: 'about', label: 'About', icon: User },
+  { id: 'contact', label: 'Contact', icon: Mail },
+] as const;
+
+const MOBILE_DOCK_ITEMS = [
+  { id: 'home', label: 'Home', icon: Home },
+  { id: 'skills', label: 'Skills', icon: Code2 },
+  { id: 'projects', label: 'Projects', icon: Briefcase },
+  { id: 'certifications', label: 'Certifications', icon: Award },
+  { id: 'resume', label: 'Resume', icon: FileText },
+] as const;
+
+const MOBILE_DOCK_IDS = new Set<string>(MOBILE_DOCK_ITEMS.map((i) => i.id));
+
 export function Navbar({ activeSection }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const [dockActive, setDockActive] = useState<string>('home');
+
+  useEffect(() => {
+    if (MOBILE_DOCK_IDS.has(activeSection)) {
+      setDockActive(activeSection);
+    }
+  }, [activeSection]);
 
   const handleNavClick = (id: string) => {
-    setMobileOpen(false);
+    if (MOBILE_DOCK_IDS.has(id)) {
+      setDockActive(id);
+    }
     const el = document.getElementById(id);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth' });
@@ -39,104 +60,126 @@ export function Navbar({ activeSection }: NavbarProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.1] bg-[#060a14]/65 shadow-[0_8px_30px_rgba(0,0,0,0.3)] backdrop-blur-2xl backdrop-saturate-150">
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        {/* Brand Logo */}
-        <a
-          href="#home"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick('home');
-          }}
-          className="group flex items-center focus:outline-none"
-          aria-label={PROFILE.brand}
-        >
-          <img
-            src="/assets/logo.png"
-            alt={PROFILE.brand}
-            className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
-          />
-        </a>
-
-        {/* Desktop Nav */}
-        <nav className="hidden items-center gap-1.5 md:flex" aria-label="Main navigation">
-          {NAV_ITEMS.map((item) => {
-            const Icon = NAV_ICONS[item.id] ?? Home;
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  handleNavClick(item.id);
-                }}
-                className={`flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-medium transition-all duration-200 lg:text-sm ${
-                  isActive
-                    ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
-                    : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
-                }`}
-              >
-                <Icon className="h-3.5 w-3.5" />
-                <span>{item.label}</span>
-              </a>
-            );
-          })}
-        </nav>
-
-        {/* Mobile Menu Button */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-lg border border-white/10 bg-white/5 text-slate-200 transition hover:bg-white/10 active:scale-95 md:hidden"
-          aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-          aria-expanded={mobileOpen}
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
-
-      {/* Mobile Pop-Up Dropdown Menu */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.nav
-            initial={{ opacity: 0, y: -12, scale: 0.96 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -10, scale: 0.96 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="origin-top border-t border-white/[0.08] bg-[#070b14]/95 px-4 py-3 shadow-2xl backdrop-blur-2xl md:hidden"
-            aria-label="Mobile navigation"
+    <>
+      {/* Top Bar */}
+      <header className="sticky top-0 z-50 border-b border-white/[0.1] bg-[#060a14]/65 shadow-[0_8px_30px_rgba(0,0,0,0.3)] backdrop-blur-2xl backdrop-saturate-150">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+          {/* Brand Logo */}
+          <a
+            href="#home"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('home');
+            }}
+            className="group flex items-center focus:outline-none"
+            aria-label={PROFILE.brand}
           >
-            <div className="flex flex-col gap-1">
-              {NAV_ITEMS.map((item, idx) => {
-                const Icon = NAV_ICONS[item.id] ?? Home;
-                const isActive = activeSection === item.id;
-                return (
-                  <motion.a
-                    key={item.id}
-                    href={`#${item.id}`}
-                    initial={{ opacity: 0, x: -8 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 0.18, delay: idx * 0.03 }}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      handleNavClick(item.id);
-                    }}
-                    className={`flex items-center gap-2.5 rounded-xl px-3.5 py-2.5 text-sm font-medium transition active:scale-[0.98] ${
-                      isActive
-                        ? 'bg-blue-600 text-white shadow-md shadow-blue-600/25'
-                        : 'text-slate-300 hover:bg-white/[0.06] hover:text-white'
+            <img
+              src="/assets/logo.png"
+              alt={PROFILE.brand}
+              className="h-9 w-auto object-contain transition-transform duration-200 group-hover:scale-105"
+            />
+          </a>
+
+          {/* Desktop Navigation (usual full top bar on md+) */}
+          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+            {NAV_ITEMS.map((item) => {
+              const Icon = DESKTOP_ICONS[item.id] ?? Home;
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item.id);
+                  }}
+                  className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'bg-blue-600 text-white shadow-md shadow-blue-600/30'
+                      : 'text-slate-300 hover:bg-white/5 hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+
+          {/* Mobile Top Navigation: About & Contact only */}
+          <nav className="flex items-center gap-2 md:hidden" aria-label="Mobile top navigation">
+            {MOBILE_TOP_NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeSection === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item.id);
+                  }}
+                  className={`relative flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-medium transition-all duration-200 ${
+                    isActive
+                      ? 'border border-cyan-300/40 bg-gradient-to-r from-cyan-500/30 via-blue-500/35 to-purple-500/30 text-white shadow-[0_0_16px_rgba(56,189,248,0.28)]'
+                      : 'border border-white/10 bg-white/[0.04] text-slate-200 hover:bg-white/[0.1] hover:text-white'
+                  }`}
+                >
+                  <Icon className="h-3.5 w-3.5" />
+                  <span>{item.label}</span>
+                </a>
+              );
+            })}
+          </nav>
+        </div>
+      </header>
+
+      {/* Mobile-Only Floating Icon Glass Menu Bar with Sliding Gradient Oval */}
+      <LayoutGroup id="floating-dock">
+        <motion.nav
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+          aria-label="Mobile section menu"
+          className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-gradient-to-r from-[#0d172a]/80 via-[#121e38]/75 to-[#0d172a]/80 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+        >
+          <div className="flex items-center gap-1">
+            {MOBILE_DOCK_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = dockActive === item.id;
+              return (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-label={item.label}
+                  title={item.label}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavClick(item.id);
+                  }}
+                  className={`relative flex h-10 w-13 items-center justify-center rounded-full transition-transform duration-200 hover:scale-110 active:scale-95 ${
+                    isActive ? 'text-white' : 'text-slate-300 hover:text-cyan-200'
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="dock-oval-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 28 }}
+                      className="absolute inset-0 rounded-full border border-cyan-300/45 bg-gradient-to-r from-cyan-500/35 via-blue-500/40 to-purple-500/35 shadow-[0_0_18px_rgba(56,189,248,0.35),inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-md"
+                    />
+                  )}
+                  <Icon
+                    className={`relative z-10 h-4 w-4 transition-colors ${
+                      isActive ? 'text-cyan-200 drop-shadow-[0_0_6px_rgba(103,232,249,0.7)]' : ''
                     }`}
-                  >
-                    <Icon className="h-4 w-4" />
-                    <span>{item.label}</span>
-                  </motion.a>
-                );
-              })}
-            </div>
-          </motion.nav>
-        )}
-      </AnimatePresence>
-    </header>
+                  />
+                </a>
+              );
+            })}
+          </div>
+        </motion.nav>
+      </LayoutGroup>
+    </>
   );
 }

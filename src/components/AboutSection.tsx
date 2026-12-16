@@ -37,6 +37,16 @@ const ACCENT_STYLES: Record<AboutInfoItem['accent'], string> = {
   cyan: 'bg-cyan-500/15 text-cyan-400 border-cyan-500/20',
 };
 
+const INFO_CARD_GLOW: Record<AboutInfoItem['accent'], string> = {
+  blue: 'hover:border-blue-400/55 hover:shadow-[0_0_20px_rgba(59,130,246,0.28)] active:border-blue-400/55 active:shadow-[0_0_20px_rgba(59,130,246,0.28)]',
+  rose: 'hover:border-rose-400/55 hover:shadow-[0_0_20px_rgba(244,63,94,0.28)] active:border-rose-400/55 active:shadow-[0_0_20px_rgba(244,63,94,0.28)]',
+  emerald:
+    'hover:border-emerald-400/55 hover:shadow-[0_0_20px_rgba(16,185,129,0.28)] active:border-emerald-400/55 active:shadow-[0_0_20px_rgba(16,185,129,0.28)]',
+  purple:
+    'hover:border-purple-400/55 hover:shadow-[0_0_20px_rgba(168,85,247,0.28)] active:border-purple-400/55 active:shadow-[0_0_20px_rgba(168,85,247,0.28)]',
+  cyan: 'hover:border-cyan-400/55 hover:shadow-[0_0_20px_rgba(6,182,212,0.28)] active:border-cyan-400/55 active:shadow-[0_0_20px_rgba(6,182,212,0.28)]',
+};
+
 function InteractiveProfilePortrait() {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -201,7 +211,7 @@ export function AboutSection() {
               <InteractiveProfilePortrait />
 
               <div className="text-center sm:text-left">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300">
+                <span className="inline-flex cursor-default items-center gap-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold text-emerald-300 transition-all duration-200 hover:scale-105 hover:border-emerald-400/60 hover:bg-emerald-500/20 hover:text-white hover:shadow-[0_0_16px_rgba(16,185,129,0.35)] active:scale-95">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
                   Open to Data Science &amp; AI/ML Roles
                 </span>
@@ -225,7 +235,9 @@ export function AboutSection() {
                   ABOUT_INFO_CARDS.length % 2 === 1 && idx === ABOUT_INFO_CARDS.length - 1;
 
                 const content = (
-                  <div className="glass-card flex h-full items-center gap-3.5 rounded-xl px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 active:scale-[0.985]">
+                  <div
+                    className={`glass-card flex h-full items-center gap-3.5 rounded-xl px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.985] ${INFO_CARD_GLOW[card.accent]}`}
+                  >
                     <span
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${ACCENT_STYLES[card.accent]}`}
                     >

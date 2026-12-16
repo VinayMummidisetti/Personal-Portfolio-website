@@ -68,7 +68,7 @@ export function ResumeSection(_props: ResumeSectionProps) {
             <a
               href="/resume.pdf"
               download="Mummidisetti_Vinay_Resume.pdf"
-              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-rose-500/25 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-rose-500/40"
+              className="inline-flex cursor-pointer items-center gap-2.5 rounded-full bg-gradient-to-r from-orange-500 via-rose-500 to-pink-600 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-rose-500/25 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:shadow-[0_0_24px_rgba(244,63,94,0.45)] active:scale-95"
             >
               <Download className="h-4 w-4" />
               <span>Download Resume PDF</span>

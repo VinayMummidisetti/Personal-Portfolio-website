@@ -24,7 +24,7 @@ export function HeroSection({ onOpenCatalogue, onOpenResume }: HeroSectionProps)
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100vh-61px)] items-center justify-center overflow-hidden px-4 py-20 sm:px-6 lg:px-8"
+      className="relative flex min-h-[calc(100svh-61px)] items-start justify-center overflow-hidden px-4 pt-12 pb-12 sm:px-6 md:min-h-[calc(100vh-61px)] md:items-center md:py-20 lg:px-8"
     >
       {/* Floating Tech Icon Badges */}
       <motion.div
@@ -89,7 +89,7 @@ export function HeroSection({ onOpenCatalogue, onOpenResume }: HeroSectionProps)
           <button
             type="button"
             onClick={onOpenResume}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:bg-blue-500 hover:shadow-blue-500/40"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-blue-400/50 bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-600/25 transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-blue-300/75 hover:bg-blue-500 hover:shadow-[0_0_22px_rgba(59,130,246,0.5)] active:scale-[0.98]"
           >
             <Download className="h-4 w-4" />
             <span>View Resume</span>
@@ -98,7 +98,7 @@ export function HeroSection({ onOpenCatalogue, onOpenResume }: HeroSectionProps)
           <button
             type="button"
             onClick={() => scrollTo('projects')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-purple-400/45 bg-purple-500/10 px-6 py-3 text-sm font-semibold text-purple-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-purple-400/75 hover:bg-purple-500/20 hover:text-white"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-purple-400/45 bg-purple-500/10 px-6 py-3 text-sm font-semibold text-purple-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-purple-400/75 hover:bg-purple-500/20 hover:text-white hover:shadow-[0_0_20px_rgba(168,85,247,0.4)] active:scale-[0.98]"
           >
             <Rocket className="h-4 w-4" />
             <span>Explore Projects</span>
@@ -107,7 +107,7 @@ export function HeroSection({ onOpenCatalogue, onOpenResume }: HeroSectionProps)
           <button
             type="button"
             onClick={() => scrollTo('about')}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-500/10 px-6 py-3 text-sm font-semibold text-cyan-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-cyan-400/75 hover:bg-cyan-500/20 hover:text-white"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-cyan-400/45 bg-cyan-500/10 px-6 py-3 text-sm font-semibold text-cyan-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-cyan-400/75 hover:bg-cyan-500/20 hover:text-white hover:shadow-[0_0_20px_rgba(6,182,212,0.4)] active:scale-[0.98]"
           >
             <User className="h-4 w-4" />
             <span>About Me</span>
@@ -116,7 +116,7 @@ export function HeroSection({ onOpenCatalogue, onOpenResume }: HeroSectionProps)
           <button
             type="button"
             onClick={onOpenCatalogue}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/10 px-6 py-3 text-sm font-semibold text-emerald-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400/75 hover:bg-emerald-500/20 hover:text-white"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-emerald-400/45 bg-emerald-500/10 px-6 py-3 text-sm font-semibold text-emerald-200 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] backdrop-blur-md transition-all duration-200 hover:-translate-y-0.5 hover:scale-105 hover:border-emerald-400/75 hover:bg-emerald-500/20 hover:text-white hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] active:scale-[0.98]"
           >
             <BookOpen className="h-4 w-4" />
             <span>Catalogue</span>

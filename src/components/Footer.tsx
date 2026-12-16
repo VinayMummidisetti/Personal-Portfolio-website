@@ -8,7 +8,7 @@ export function Footer() {
   const links = ['about', 'skills', 'projects', 'contact'] as const;
 
   return (
-    <footer className="relative z-10 border-t border-white/[0.08] px-4 py-12 text-center sm:px-6 lg:px-8">
+    <footer className="relative z-10 border-t border-white/[0.08] px-4 pt-12 pb-24 text-center sm:px-6 md:pb-12 lg:px-8">
       <div className="mx-auto max-w-4xl">
         <p className="font-display text-lg font-bold text-white">{PROFILE.fullName}</p>
         <p className="mt-1 text-xs text-slate-400 sm:text-sm">{PROFILE.footerRole}</p>

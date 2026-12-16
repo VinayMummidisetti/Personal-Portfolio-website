@@ -17,6 +17,17 @@ const CERT_BADGE_COLORS: Record<Certification['accent'], string> = {
   cyan: 'bg-cyan-500/12 border-cyan-500/25',
 };
 
+const CERT_CARD_GLOW: Record<Certification['accent'], string> = {
+  blue: 'hover:border-blue-400/55 hover:shadow-[0_0_22px_rgba(59,130,246,0.28)] active:border-blue-400/55',
+  emerald:
+    'hover:border-emerald-400/55 hover:shadow-[0_0_22px_rgba(16,185,129,0.28)] active:border-emerald-400/55',
+  purple:
+    'hover:border-purple-400/55 hover:shadow-[0_0_22px_rgba(168,85,247,0.28)] active:border-purple-400/55',
+  orange:
+    'hover:border-orange-400/55 hover:shadow-[0_0_22px_rgba(249,115,22,0.28)] active:border-orange-400/55',
+  cyan: 'hover:border-cyan-400/55 hover:shadow-[0_0_22px_rgba(6,182,212,0.28)] active:border-cyan-400/55',
+};
+
 function IssuerLogo({ logo }: { logo: Certification['logo'] }) {
   if (logo === 'cisco') return <CiscoLogo className="h-9 w-16" />;
   if (logo === 'ibm') return <IbmLogo className="h-8 w-14" />;
@@ -57,11 +68,11 @@ export function CertificationsSection() {
             const hasPdf = Boolean(cert.credentialUrl);
             const cardInner = (
               <div
-                className={`glass-card group flex h-full flex-col items-center rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-1.5 ${
+                className={`glass-card group flex h-full flex-col items-center rounded-2xl p-5 text-center transition-all duration-300 hover:-translate-y-1.5 hover:scale-[1.02] active:scale-[0.985] ${
                   cert.highlighted
                     ? 'border-emerald-500/45 shadow-lg shadow-emerald-500/10'
-                    : 'hover:border-emerald-500/40'
-                }`}
+                    : ''
+                } ${CERT_CARD_GLOW[cert.accent]}`}
               >
                 {/* Issuer Logo Badge with Green External Link Dot */}
                 <div className="relative">
@@ -98,7 +109,7 @@ export function CertificationsSection() {
                   {cert.description}
                 </p>
 
-                <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-400 transition-colors group-hover:text-emerald-300">
+                <span className="mt-4 inline-flex items-center gap-1.5 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-semibold text-emerald-400 transition-all duration-200 group-hover:scale-105 group-hover:border-emerald-400/60 group-hover:bg-emerald-500/20 group-hover:text-white group-hover:shadow-[0_0_16px_rgba(16,185,129,0.35)]">
                   <ExternalLink className="h-3 w-3" />
                   <span>{hasPdf ? 'View Certificate' : 'Verified'}</span>
                 </span>

@@ -38,6 +38,15 @@ const CHANNEL_ACCENTS: Record<ContactChannel['accent'], string> = {
   pink: 'bg-pink-500/15 text-pink-400 border-pink-500/20',
 };
 
+const CHANNEL_GLOW: Record<ContactChannel['accent'], string> = {
+  slate: 'hover:border-slate-400/55 hover:shadow-[0_0_20px_rgba(148,163,184,0.28)] active:border-slate-400/55',
+  blue: 'hover:border-blue-400/55 hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] active:border-blue-400/55',
+  emerald:
+    'hover:border-emerald-400/55 hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] active:border-emerald-400/55',
+  zinc: 'hover:border-zinc-400/55 hover:shadow-[0_0_20px_rgba(161,161,170,0.28)] active:border-zinc-400/55',
+  pink: 'hover:border-pink-400/55 hover:shadow-[0_0_20px_rgba(236,72,153,0.3)] active:border-pink-400/55',
+};
+
 const SUCCESS_MESSAGE =
   "Thank you for reaching out! Your message has been received. I'll get back to you as soon as possible.";
 
@@ -170,7 +179,7 @@ export function ContactSection() {
                     href={channel.href}
                     target={isExternal ? '_blank' : undefined}
                     rel={isExternal ? 'noopener noreferrer' : undefined}
-                    className="glass-card flex items-center gap-4 rounded-xl px-5 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/20"
+                    className={`glass-card flex items-center gap-4 rounded-xl px-5 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.02] active:scale-[0.985] ${CHANNEL_GLOW[channel.accent]}`}
                   >
                     <span
                       className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border ${CHANNEL_ACCENTS[channel.accent]}`}
@@ -284,7 +293,7 @@ export function ContactSection() {
                 <button
                   type="submit"
                   disabled={status === 'submitting'}
-                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-pink-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-pink-500/30 disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0"
+                  className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-500 to-pink-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-cyan-500/20 transition-all duration-200 hover:-translate-y-0.5 hover:scale-[1.02] hover:shadow-[0_0_24px_rgba(34,211,238,0.38)] active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 disabled:hover:scale-100"
                 >
                   {status === 'submitting' ? (
                     <>
