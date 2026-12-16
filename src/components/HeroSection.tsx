@@ -24,7 +24,7 @@ export function HeroSection({ onOpenCatalogue, onOpenResume }: HeroSectionProps)
   return (
     <section
       id="home"
-      className="relative flex min-h-[calc(100svh-61px)] items-start justify-center overflow-hidden px-4 pt-12 pb-12 sm:px-6 md:min-h-[calc(100vh-61px)] md:items-center md:py-20 lg:px-8"
+      className="relative flex min-h-[calc(100svh-61px)] items-center justify-center overflow-hidden px-4 pt-6 pb-24 sm:px-6 md:min-h-[calc(100vh-61px)] md:py-20 lg:px-8"
     >
       {/* Floating Tech Icon Badges */}
       <motion.div

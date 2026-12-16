@@ -142,9 +142,9 @@ export function Navbar({ activeSection }: NavbarProps) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           aria-label="Mobile section menu"
-          className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-full border border-white/15 bg-gradient-to-r from-[#0d172a]/80 via-[#121e38]/75 to-[#0d172a]/80 p-1.5 shadow-[0_14px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+          className="fixed bottom-4 left-1/2 z-50 w-[calc(100%-2.25rem)] max-w-[360px] -translate-x-1/2 rounded-full border border-white/15 bg-gradient-to-r from-[#0d172a]/85 via-[#121e38]/80 to-[#0d172a]/85 p-2 shadow-[0_14px_40px_rgba(0,0,0,0.55),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
         >
-          <div className="flex items-center gap-1">
+          <div className="grid grid-cols-5 items-center gap-1.5">
             {MOBILE_DOCK_ITEMS.map((item) => {
               const Icon = item.icon;
               const isActive = dockActive === item.id;
@@ -158,7 +158,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                     e.preventDefault();
                     handleNavClick(item.id);
                   }}
-                  className={`relative flex h-10 w-13 items-center justify-center rounded-full transition-transform duration-200 hover:scale-110 active:scale-95 ${
+                  className={`relative flex h-11 w-full items-center justify-center rounded-full transition-transform duration-200 hover:scale-105 active:scale-95 ${
                     isActive ? 'text-white' : 'text-slate-300 hover:text-cyan-200'
                   }`}
                 >
@@ -170,7 +170,7 @@ export function Navbar({ activeSection }: NavbarProps) {
                     />
                   )}
                   <Icon
-                    className={`relative z-10 h-4 w-4 transition-colors ${
+                    className={`relative z-10 h-[19px] w-[19px] transition-colors ${
                       isActive ? 'text-cyan-200 drop-shadow-[0_0_6px_rgba(103,232,249,0.7)]' : ''
                     }`}
                   />
