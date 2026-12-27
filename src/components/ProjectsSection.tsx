@@ -20,7 +20,13 @@ interface ProjectsSectionProps {
   onOpenCatalogue: () => void;
 }
 
-export function ProjectCard({ project }: { project: ProjectItem }) {
+export function ProjectCard({
+  project,
+  compact = false,
+}: {
+  project: ProjectItem;
+  compact?: boolean;
+}) {
   const [imgError, setImgError] = useState(false);
   const [hoveredTag, setHoveredTag] = useState<string | null>(null);
   const Icon = project.icon === 'barChart' ? BarChart2 : Code2;
@@ -28,8 +34,12 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
   return (
     <article className="glass-card group flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:border-purple-500/35 hover:shadow-xl hover:shadow-purple-500/10">
       {/* Preview Image */}
-      <div className="p-4 pb-0">
-        <div className="relative h-48 w-full overflow-hidden rounded-xl bg-slate-900/90 sm:h-52">
+      <div className={compact ? 'p-3 pb-0' : 'p-4 pb-0'}>
+        <div
+          className={`relative w-full overflow-hidden rounded-xl bg-slate-900/90 ${
+            compact ? 'h-36 sm:h-40' : 'h-48 sm:h-52'
+          }`}
+        >
           {!imgError ? (
             <img
               src={project.image}
@@ -50,7 +60,7 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
       </div>
 
       {/* Card Body */}
-      <div className="flex flex-1 flex-col p-6 pt-5">
+      <div className={`flex flex-1 flex-col ${compact ? 'p-4 pt-3.5' : 'p-6 pt-5'}`}>
         <div className="flex items-start gap-3">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-purple-500/25 bg-purple-500/15 text-purple-400">
             <Icon className="h-5 w-5" />
@@ -73,9 +83,11 @@ export function ProjectCard({ project }: { project: ProjectItem }) {
           </span>
         </div>
 
-        <p className="mt-3.5 flex-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
-          {project.description}
-        </p>
+        {!compact && (
+          <p className="mt-3.5 flex-1 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            {project.description}
+          </p>
+        )}
 
         {/* Tech Tags */}
         <div className="mt-4 flex flex-wrap gap-2">

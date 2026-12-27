@@ -291,6 +291,7 @@ export const CERTIFICATIONS: Certification[] = [
     logo: 'datamites',
     accent: 'blue',
     highlighted: true,
+    credentialUrl: '/certificates/datamites-cds.pdf',
   },
   {
     title: 'Data Analytics Essentials',
@@ -370,6 +371,30 @@ export const ACHIEVEMENTS: AchievementItem[] = [
 
 export const FEATURED_PROJECTS: ProjectItem[] = [
   {
+    id: 'rice-leaf-disease-detection',
+    title: 'Rice Leaf Disease Classification',
+    category: 'Computer Vision & Machine Learning',
+    duration: '2026',
+    metrics: '87.5% Test Accuracy • CNNs & Transfer Learning • Random Forest',
+    description:
+      'Rice leaf disease classification using machine learning, CNNs, and transfer learning, incorporating image preprocessing, data augmentation, and model optimization to achieve 87.5% test accuracy with Random Forest.',
+    tags: [
+      'Python',
+      'NumPy',
+      'Pandas',
+      'Matplotlib',
+      'Seaborn',
+      'Scikit-learn',
+      'TensorFlow',
+      'Keras',
+      'Jupyter Notebook',
+      'AI',
+    ],
+    image: '/assets/rice-leaf-disease.png',
+    icon: 'code',
+    githubUrl: 'https://github.com/VinayMummidisetti/Rice-Leaf-Disease-Detection',
+  },
+  {
     id: 'home-loan-credit-risk',
     title: 'Home Loan Default Prediction & Credit Risk Analysis',
     category: 'Machine Learning & Risk Analytics',
@@ -405,6 +430,10 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     githubUrl:
       'https://github.com/VinayMummidisetti/LaScSe3-Perovskite-SolarCell_Analysis-SCAPS1D',
   },
+];
+
+export const CATALOGUE_PROJECTS: ProjectItem[] = [
+  ...FEATURED_PROJECTS,
   {
     id: 'restaurant-performance-metrics',
     title: 'Statistical Analysis of Restaurant Performance Metrics',
@@ -419,8 +448,6 @@ export const FEATURED_PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/VinayMummidisetti',
   },
 ];
-
-export const CATALOGUE_PROJECTS: ProjectItem[] = [...FEATURED_PROJECTS];
 
 export const RESUME_HIGHLIGHTS: ResumeHighlight[] = [
   {
